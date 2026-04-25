@@ -133,15 +133,127 @@ class ui_main:
 
         # endregion
 
+        # region This reigon contains the code for the veiw tab
+
         self.veiw_tab_frame = Frame(parent)
 
-        veiw_tab_test_label = Label(self.veiw_tab_frame, text="Veiw tab")
-        veiw_tab_test_label.pack()
+        self.veiw_name_frame = Frame(self.veiw_tab_frame)
+        self.veiw_name_frame.pack()
+
+        self.veiw_general_frame = Frame(self.veiw_tab_frame)
+        self.veiw_general_frame.pack()
+
+        self.veiw_comments_frame = Frame(self.veiw_tab_frame)
+        self.veiw_comments_frame.pack()
+
+
+        # Name label
+        name_veiw = Label(self.veiw_name_frame, text= "Black Milk 13")
+        name_veiw.pack(padx = 10, pady= 20)
+        
+        # General Labels, row 1
+        self.wcl_veiw_intro = Label(self.veiw_general_frame, text= "WCL:")
+        self.wcl_veiw = Label(self.veiw_general_frame, text= "13")
+
+        self.wcl_veiw_intro.grid(row = 0, column= 0, pady= (0, 20), padx = (10, 5))
+        self.wcl_veiw.grid(row = 0, column= 1, pady= (0, 20), padx = (0, 10))
+
+
+        self.auw_veiw_intro = Label(self.veiw_general_frame, text= "AUW:")
+        self.auw_veiw = Label(self.veiw_general_frame, text= "400" + "g")
+
+        self.auw_veiw_intro.grid(row = 0, column = 2, pady= (0, 20), padx = (0, 5))
+        self.auw_veiw.grid(row = 0, column= 3, pady= (0, 20), padx = (0, 10))
+
+
+        # Row 2
+        self.root_veiw_intro = Label(self.veiw_general_frame, text= "Root:")
+        self.root_veiw = Label(self.veiw_general_frame, text= "250" + "mm")
+
+        self.root_veiw_intro.grid(row = 1, column= 0, pady= (0, 20), padx = (10, 5))
+        self.root_veiw.grid(row = 1, column= 1, pady= (0, 20), padx = (0, 10))
+
+        
+        self.tip_veiw_intro = Label(self.veiw_general_frame, text= "Tip:")
+        self.tip_veiw = Label(self.veiw_general_frame, text= "120" + "mm")
+
+        self.tip_veiw_intro.grid(row = 1, column = 2, pady= (0, 20), padx = (0, 5))
+        self.tip_veiw.grid(row = 1, column= 3, pady= (0, 20), padx = (0, 10))
+
+
+        # Row 3
+        self.sweepA_veiw_intro = Label(self.veiw_general_frame, text= "Sweep θ:")
+        self.sweepA_veiw = Label(self.veiw_general_frame, text= "25" + "deg")
+
+        self.sweepA_veiw_intro.grid(row = 2, column= 0, pady= (0, 20), padx = (10, 5))
+        self.sweepA_veiw.grid(row = 2, column= 1, pady= (0, 20), padx = (0, 10))
+
+        self.sweep_veiw_intro = Label(self.veiw_general_frame, text= "Sweep:")
+        self.sweep_veiw = Label(self.veiw_general_frame, text= "25" + "deg")
+
+        self.sweep_veiw_intro.grid(row = 2, column = 2, pady= (0, 20), padx = (0, 5))
+        self.sweep_veiw.grid(row = 2, column= 3, pady= (0, 20), padx = (0, 10))
+
+
+
+        # row 4 
+        self.aspect_veiw_intro = Label(self.veiw_general_frame, text= "aspect:")
+        self.aspect_veiw = Label(self.veiw_general_frame, text= "4")
+
+        self.aspect_veiw_intro.grid(row = 3, column= 0, pady= (0, 20), padx = (10, 5))
+        self.aspect_veiw.grid(row = 3, column= 1, pady= (0, 20), padx = (0, 10))
+
+        self.dithe_veiw_intro = Label(self.veiw_general_frame, text= "Dithe")
+        self.dithe_veiw = Label(self.veiw_general_frame, text= "2" + "deg")
+
+        self.dithe_veiw_intro.grid(row = 3, column = 2, pady= (0, 20), padx = (0, 5))
+        self.dithe_veiw.grid(row = 3, column= 3, pady= (0, 20), padx = (0, 10))
+
+
+        # row 5
+        self.cogm_veiw_intro = Label(self.veiw_general_frame, text= "Cog %:")
+        self.cogm_veiw = Label(self.veiw_general_frame, text= "20" + "%")
+
+        self.cogm_veiw_intro.grid(row = 4, column= 0, pady= (0, 20), padx = (10, 5))
+        self.cogm_veiw.grid(row = 4, column= 1, pady= (0, 20), padx = (0, 10))
+
+        self.cogd_veiw_intro = Label(self.veiw_general_frame, text= "CoG Dist:")
+        self.cogd_veiw = Label(self.veiw_general_frame, text= "40" + "mm")
+
+        self.cogd_veiw_intro.grid(row = 4, column = 2, pady= (0, 20), padx = (0, 5))
+        self.cogd_veiw.grid(row = 4, column= 3, pady= (0, 20), padx = (0, 10))
+
+
+        #row 6
+        self.cogm_veiw_intro = Label(self.veiw_general_frame, text= "Cog %:")
+        self.cogm_veiw = Label(self.veiw_general_frame, text= "20" + "%")
+
+        self.cogm_veiw_intro.grid(row = 5, column= 0, pady= (0, 20), padx = (10, 5))
+        self.cogm_veiw.grid(row = 5, column= 1, pady= (0, 20), padx = (0, 10))
+
+        self.cogd_veiw_intro = Label(self.veiw_general_frame, text= "CoG Dist:")
+        self.cogd_veiw = Label(self.veiw_general_frame, text= "40" + "mm")
+
+        self.cogd_veiw_intro.grid(row = 5, column = 2, pady= (0, 20), padx = (0, 5))
+        self.cogd_veiw.grid(row = 5, column= 3, pady= (0, 20), padx = (0, 10))
+
+
+        # Comments
+
+        self.veiw_comments_label = Label(self.veiw_comments_frame, text= "Extra Comments:")
+        self.veiw_comments = Label(self.veiw_comments_frame, text= "loreum ipsum")
+
+        self.veiw_comments_label.pack(pady=20, padx= 10)
+        self.veiw_comments.pack(pady= 10)
 
         self.edit_tab_frame = Frame(parent)
 
         edit_tab_test_label = Label(self.edit_tab_frame, text="edit tab")
         edit_tab_test_label.pack()
+
+    # endregion
+
+
 
 
     def tab_change(self, tab):
@@ -159,6 +271,7 @@ class ui_main:
             self.entry_tab_frame.pack_forget()
             self.veiw_tab_frame.pack_forget()
             self.edit_tab_frame.pack()
+
 
 
 
