@@ -148,8 +148,8 @@ class ui_main:
 
 
         # Name label
-        name_veiw = Label(self.veiw_name_frame, text= "Black Milk 13")
-        name_veiw.pack(padx = 10, pady= 20)
+        self.name_veiw = Label(self.veiw_name_frame, text= "Black Milk 13")
+        self.name_veiw.pack(padx = 10, pady= 20)
         
         # General Labels, row 1
         self.wcl_veiw_intro = Label(self.veiw_general_frame, text= "WCL:")
@@ -211,17 +211,17 @@ class ui_main:
 
 
         # row 5
-        self.cogm_veiw_intro = Label(self.veiw_general_frame, text= "Cog %:")
-        self.cogm_veiw = Label(self.veiw_general_frame, text= "20" + "%")
+        self.span_veiw_intro = Label(self.veiw_general_frame, text= "Span:")
+        self.span_veiw = Label(self.veiw_general_frame, text= "600mm")
 
-        self.cogm_veiw_intro.grid(row = 4, column= 0, pady= (0, 20), padx = (10, 5))
-        self.cogm_veiw.grid(row = 4, column= 1, pady= (0, 20), padx = (0, 10))
+        self.span_veiw_intro.grid(row = 4, column= 0, pady= (0, 20), padx = (10, 5))
+        self.span_veiw.grid(row = 4, column= 1, pady= (0, 20), padx = (0, 10))
 
-        self.cogd_veiw_intro = Label(self.veiw_general_frame, text= "CoG Dist:")
-        self.cogd_veiw = Label(self.veiw_general_frame, text= "40" + "mm")
+        self.wash_veiw_intro = Label(self.veiw_general_frame, text= "Wash:")
+        self.wash_veiw = Label(self.veiw_general_frame, text= "-3deg")
 
-        self.cogd_veiw_intro.grid(row = 4, column = 2, pady= (0, 20), padx = (0, 5))
-        self.cogd_veiw.grid(row = 4, column= 3, pady= (0, 20), padx = (0, 10))
+        self.wash_veiw_intro.grid(row = 4, column = 2, pady= (0, 20), padx = (0, 5))
+        self.wash_veiw.grid(row = 4, column= 3, pady= (0, 20), padx = (0, 10))
 
 
         #row 6
@@ -253,6 +253,121 @@ class ui_main:
 
     # endregion
 
+        # region This reigon contains the code for the edit tab
+
+        
+
+        # Frame creation
+        self.edit_tab_frame = Frame(parent)
+
+        edit_tab_name_frame = Frame(self.edit_tab_frame)
+        edit_tab_name_frame.pack()
+
+        edit_tab_general_frame = Frame(self.edit_tab_frame)
+        edit_tab_general_frame.pack()
+
+        edit_tab_comments_frame = Frame(self.edit_tab_frame)
+        edit_tab_comments_frame.pack()
+
+        
+        # Name varible creation and name entry
+        self.edit_name_varible = StringVar()
+        name_edit_label = Label(edit_tab_name_frame, text= "Name:")
+        name_edit = Entry(edit_tab_name_frame, textvariable= self.edit_name_varible)
+        
+        name_edit_label.grid(row = 0, column= 0, padx = 10, pady= 20)
+        name_edit.grid(row = 0, column= 1, padx = (0, 10))
+
+        # region This subreigon contains all of the general entries
+        
+        
+        #Creation of all important Varibles
+        self.edit_auw_varible = IntVar(value= "")
+        self.edit_CoG_varible = IntVar(value= "")
+        self.edit_root_varible = IntVar(value= "")
+        self.edit_tip_varible = IntVar(value= "")
+        self.edit_span_varible = IntVar(value= "")
+        self.edit_wash_varible = IntVar(value= "")
+        self.edit_sweep_varible = IntVar(value= "")
+        self.edit_dithe_varible = IntVar(value= "")
+
+        # Line 1
+        auw_edit_label = Label(edit_tab_general_frame, text= "AUW:")
+        auw_edit = Entry(edit_tab_general_frame, textvariable= self.edit_auw_varible, width= 5)
+
+        auw_edit_label.grid(row = 0, column= 0, pady= (0, 20), padx = (10, 5))
+        auw_edit.grid(row = 0, column= 1, pady= (0, 20), padx = (0, 10))
+
+
+        CoG_edit_label = Label(edit_tab_general_frame, text= "CoG %:")
+        CoG_edit = Entry(edit_tab_general_frame, textvariable= self.edit_CoG_varible, width= 5)
+
+        CoG_edit_label.grid(row = 0, column = 2, pady= (0, 20), padx = (0, 5))
+        CoG_edit.grid(row = 0, column= 3, pady= (0, 20), padx = (0, 10))
+        
+        # Line 2
+        root_edit_label = Label(edit_tab_general_frame, text= "Root:")
+        root_edit = Entry(edit_tab_general_frame, textvariable= self.edit_root_varible, width = 5)
+
+        root_edit_label.grid(row = 1, column= 0, pady= (0, 20), padx = (10, 5))
+        root_edit.grid(row = 1, column= 1, pady= (0, 20), padx = (0, 10))
+
+
+        tip_edit_label = Label(edit_tab_general_frame, text= "Tip:")
+        tip_edit = Entry(edit_tab_general_frame, textvariable= self.edit_tip_varible, width= 5)
+
+        tip_edit_label.grid(row = 1, column = 2, pady= (0, 20), padx = (0, 5))
+        tip_edit.grid(row = 1, column= 3, pady= (0, 20), padx = (0, 10))
+        
+        # Line 3 
+        span_edit_label = Label(edit_tab_general_frame, text= "Span:")
+        span_edit = Entry(edit_tab_general_frame, textvariable= self.edit_span_varible, width= 5)
+
+        span_edit_label.grid(row = 2, column= 0, pady= (0, 20), padx = (10, 5))
+        span_edit.grid(row = 2, column= 1, pady= (0, 20), padx = (0, 10))
+
+        wash_edit_label = Label(edit_tab_general_frame, text= "Washout:")
+        wash_edit = Entry(edit_tab_general_frame, textvariable= self.edit_wash_varible, width= 5)
+
+        wash_edit_label.grid(row = 2, column = 2, pady= (0, 20), padx = (0, 5))
+        wash_edit.grid(row = 2, column= 3, pady= (0, 20), padx = (0, 10))
+        
+        #line 4
+        sweep_edit_label = Label(edit_tab_general_frame, text= "Sweep (deg):")
+        sweep_edit = Entry(edit_tab_general_frame, textvariable= self.edit_sweep_varible, width = 5)
+
+        sweep_edit_label.grid(row = 3, column= 0, pady= (0, 20), padx = (10, 5))
+        sweep_edit.grid(row = 3, column= 1, pady= (0, 20), padx = (0, 10))
+
+        dithe_edit_label = Label(edit_tab_general_frame, text= "Dithe:")
+        dithe_edit = Entry(edit_tab_general_frame, textvariable= self.edit_dithe_varible, width = 5)
+
+        dithe_edit_label.grid(row = 3, column = 2, pady= (0, 20), padx = (0, 5))
+        dithe_edit.grid(row = 3, column= 3, pady= (0, 20), padx = (0, 10))
+        
+        # Code for final comments and submit button
+        edit_comments_varible = StringVar()
+
+        comments_edit_label = Label(edit_tab_comments_frame, text= "Comments:")
+        comments_edit = Entry(edit_tab_comments_frame, textvariable= edit_comments_varible, width = 30)
+
+        comments_edit_label.pack()
+        comments_edit.pack(ipady= 3)
+
+        submit_button = Button(edit_tab_comments_frame, text="Submit", height= 2, width= 15)
+        prev_button = Button(edit_tab_comments_frame, text= "Prev", height= 2, width= 5)
+        next_button = Button(edit_tab_comments_frame, text= "Next", height= 2, width= 5)
+
+        prev_button.pack(side = "left")
+        submit_button.pack(side="left", pady= 10)
+        next_button.pack(side = "right")
+
+
+        
+        # endregion
+
+
+
 
 
 
@@ -267,10 +382,25 @@ class ui_main:
             self.entry_tab_frame.pack_forget()
             self.veiw_tab_frame.pack()
             self.edit_tab_frame.pack_forget()
+
+
+            """
+            self.name_veiw.config(text= self.name_varible.get())
+            self.auw_veiw.config(text= self.auw_varible.get())
+            self.root_veiw.config(text= self.root_varible.get())
+            self.tip_veiw.config(text= self.tip_varible.get())
+            self.sweepA_veiw.config(text= self.sweep_varible.get())
+            self.dithe_veiw.config(text= self.dithe_varible.get())
+            self.cogm_veiw.config(text= self.CoG_varible.get())
+            self.span_veiw.config(text= self.span_varible.get())
+            self.wash_veiw.config(text= self.wash_varible.get())
+            """
+
         elif tab == 3:
             self.entry_tab_frame.pack_forget()
             self.veiw_tab_frame.pack_forget()
             self.edit_tab_frame.pack()
+            
 
 
 
