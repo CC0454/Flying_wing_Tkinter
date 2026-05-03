@@ -1,10 +1,78 @@
 """This code is made to assist in the design and creation of FPV flying wings."""
 from tkinter import *
 from tkinter import messagebox
-import math
+from math import tan, radians
+
+
 
 class wing_support:
-    pass
+    """This is the main support class of ui_main It stores and calculates data through methods"""
+    def __init__(self, plane_name, auw, cog, root, tip, span, wash, sweep, dithe, comments):
+        """This is the main storing method. It also does some breif calclaiton for numbers needed in later calculation"""
+
+        self.plane_name = plane_name
+        self.auw = auw
+        self.cog = cog
+        self.root = root
+        self.tip = tip
+        self.span = span
+        self.wash = wash
+        self.sweep = sweep
+        self.dithe = dithe
+        self.comments = comments
+        
+        average_chord = int(round((self.root + self.tip)/2, 0))
+        self.wing_aria = (self.span * average_chord) / 10000
+
+    
+    def calculate_WCL(self):
+        """This method calculates the wing cube loading of the aircraft. When it's done with it's boring maths, it returns the WCL."""
+        self.wcl = self.auw / self.wing_aria ** 1.5
+        return round(self.wcl, 1)
+    
+    def calculate_chord(self):
+        """This code calculates the distance from the nose of the plane the center of gravity should be placed"""
+
+        #This calculates the mean average chord of the aircraft
+        xmac = (2/3)*((self.root + self.tip) - ((self.root * self.tip)/(self.root + self.tip)))
+
+        #This line calculates the sweep distance of the mac
+        semi_span = self.span/2
+        ymac = (semi_span/3)*((self.root + self.tip * 2)/ (self.root + self.tip))
+        xsweep = ymac * tan(radians(self.sweep))
+        
+        #This line adds the distance from the leading edge to the MAC COG with the sweep distance at the MAC to form the distance from the nose where you should place the CG.
+        xmac_dist = (self.cog / 100) * xmac
+
+        return round(xsweep + xmac_dist, 2)
+        
+    def calculate_sweep(self):
+        """This method calculates and returns the sweep distance of the wing"""
+        semi_span = self.span / 2
+
+        sweep_dist = semi_span * tan(radians(self.sweep))
+
+        return round(sweep_dist, 0)
+
+    def calculate_aspect(self):
+        """This method calculates and returns the aspect ratio of the wing"""
+
+        aspect_ratio = (self.span ** 2) / (self.wing_aria * 10000)
+
+        return round(aspect_ratio, 0)
+
+    def return_all(self):
+        """This method is important as it is what allows me to return all of the needed data for the veiw and edit functions"""
+    
+        plane_list = [self.plane_name, self.calculate_WCL(), self.auw, self.cog, self.calculate_chord(), self.root, self.tip, self.span, self.wash, self.sweep, self.dithe, self.comments]
+
+        return plane_list
+        
+
+new_classn = wing_support("Black_milk", 400, 25, 200, 100, 600, 2, 20, 2, "BIG PLANE")
+new_classn.calculate_aspect()
+
+
 
 class ui_main:
     def __init__(self, parent):
@@ -44,7 +112,7 @@ class ui_main:
 
         
 
-        entry_name_list = [["Name", StringVar(value= "")],["AUW", 0, 1, 10000],["CoG %", 0, 0, 100],["Root", 0, 10, 10000],["Tip", 0, 10, 10000],["Span", 0, 10, 10000],["Wash", 0, 0, 15],["Sweep", 0, 0, 90],["Dithe", 0, 0, 15],["Comments", StringVar(value= "")]]
+        entry_name_list = [["Name", StringVar(value= "")],["AUW", 0, 1, 10000],["CoG %", 0, 0, 100],["Root", 0, 10, 10000],["Tip", 0, 10, 10000],["Span", 0, 10, 10000],["Wash", 0, 0, 15],["Sweep", 0, 0, 90],["Dithe", 0, 0, 15],["Comments", StringVar(value= "")]] 
         
         for indiviual in entry_name_list[1:-1]:
             indiviual[1] = (StringVar(value= ""))
@@ -74,7 +142,6 @@ class ui_main:
         Label(entry_tab_comments_frame, text= entry_name_list[-1][0]).pack()
         Entry(entry_tab_comments_frame, textvariable= entry_name_list[-1][1], width = 30).pack(ipady= 3)
 
-        
         submit_button = Button(entry_tab_comments_frame, text="Submit", height= 2, width= 20, command=lambda: self.input_validation(entry_name_list))
         submit_button.pack(pady= 10)
 
@@ -139,10 +206,10 @@ class ui_main:
         edit_tab_comments_frame = Frame(self.edit_tab_frame)
         edit_tab_comments_frame.pack()
 
-        edit_name_list = [["Name", StringVar()],["AUW", 0, 1, 10000],["CoG %", 0, 0, 100],["Root", 0, 10, 10000],["Tip", 0, 10, 10000],["Span", 0, 10, 10000],["Wash", 0, 0, 15],["Sweep", 0, 90],["Dithe", 0, 0, 15],["Comments", StringVar()]]
+        edit_name_list = [["Name", StringVar()],["WCL", 0 , 1, 30],["AUW", 0, 1, 10000],["CoG %", 0, 0, 100],["Cog Dist", 0, 0, 10000],["Root", 0, 10, 10000],["Tip", 0, 10, 10000],["Span", 0, 10, 10000],["Wash", 0, 0, 15],["Sweep Ang", 0, 90],["Sweep Dist", 0, 0, 10000],["Dithe", 0, 0, 15],["Aspect", 0, 1, 100],["Comments", StringVar()]]
         
         for indiviual in edit_name_list[1:-1]:
-            indiviual.append(StringVar(value= "0"))
+            indiviual[1] = (StringVar(value= ""))
         
         Label(edit_tab_name_frame, text= edit_name_list[0][0]).grid(row = 0, column= 0, padx = 10, pady= 20)
         Entry(edit_tab_name_frame, textvariable= edit_name_list[0][1]).grid(row = 0, column= 1, padx = (0, 10))
@@ -169,7 +236,7 @@ class ui_main:
         Label(edit_tab_comments_frame, text= edit_name_list[-1][0]).pack()
         Entry(edit_tab_comments_frame, textvariable= edit_name_list[-1][1], width = 30).pack(ipady= 3)
 
-        submit_button = Button(edit_tab_comments_frame, text="Submit", height= 2, width= 15)
+        submit_button = Button(edit_tab_comments_frame, text="Submit", height= 2, width= 15, command= lambda: self.input_validation(edit_name_list))
         prev_button = Button(edit_tab_comments_frame, text= "Prev", height= 2, width= 5)
         next_button = Button(edit_tab_comments_frame, text= "Next", height= 2, width= 5)
 
@@ -179,8 +246,6 @@ class ui_main:
 
 
         # endregion
-
-
 
     def tab_change(self, tab):
         """This method changes the tabs on button press, It does this by packing and unpacking tab - corrosponding frames"""
@@ -212,7 +277,14 @@ class ui_main:
             self.edit_tab_frame.pack()
 
     def input_validation(self, given_list):
+        """This method validates the users inputs to check that they are: 1, computable. 2, Within reasonable range. It also ensures that the users fill out all of the boxes instead of leaving some bare. 
+        it does this by a series of checks. The first Is by checking the name and the description varibles (If their there. )
+        It then checks if the Main varibles are 1, Intergers, 2, existant, and finally, 3, within range"""
         error_list = [] 
+        
+        """
+        These eight lines do the basic checks on both the Name varible and the description varible. It also stops users from contiuing to add varibles before the name  and comments are added (May change the "comments" to "description")
+        """
 
         if given_list[0][1].get() == "" and given_list[-1][1].get() == "":
             messagebox.showerror(title= "Missing alot", message= "Give your plane a name and a description")
@@ -223,28 +295,39 @@ class ui_main:
         elif given_list[-1][1].get() == "":
             messagebox.showerror(title= "No description", message= "Give your plane a description")
 
-            
+        #Checks if the has been an entry
 
-        for indavidual_contstriant in given_list[1:-1]:
+        else: 
+            for indavidual_contstriant in given_list[1:-1]:
+                
+                if indavidual_contstriant[1].get() == "":
+                    error_list.append(f"{indavidual_contstriant[0]} is empty")
+                    continue
+                
+                #Checks that the entries are intergers
 
-            if indavidual_contstriant[1].get() == "":
-                error_list.append(f"{indavidual_contstriant[0]} is empty")
-                continue
-            
-            try:
-                print(int(indavidual_contstriant[1].get()))
-            except:
-                error_list.append(f"{indavidual_contstriant[0]} is not a valid interger")
-                continue
+                try:
+                    print(int(indavidual_contstriant[1].get()))
+                    
+                    #Finally checks for range
 
+                    if int(indavidual_contstriant[1].get()) not in range(indavidual_contstriant[2], indavidual_contstriant[3]):
+                        error_list.append(f"{indavidual_contstriant[0]} is out of the range {indavidual_contstriant[2]} - {indavidual_contstriant[3]}")
+                except:
+                    error_list.append(f"{indavidual_contstriant[0]} is not a valid interger")
+                    continue
 
-            if int(indavidual_contstriant[1].get()) not in range(indavidual_contstriant[2], indavidual_contstriant[3]):
-                error_list.append(f"{indavidual_contstriant[0]} is out of the range {indavidual_contstriant[2]} - {indavidual_contstriant[3]}")
+        #Forms a printable string and shows it via messagebox
 
-            
+        error_string = ""
+        for error in error_list:
+            error_string += error + "\n" 
+        
 
-        print(error_list)
+        if error_string != "":
+            messagebox.showerror(title="ERRORS", message= error_string)
 
+    
 
 if __name__ == "__main__":
     root = Tk()
